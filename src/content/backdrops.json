@@ -1,0 +1,111 @@
+{
+  "series": {
+    "the-return-of-melchizedek": {
+      "poster": "/backdrops/generated/the-return-of-melchizedek-poster.webp",
+      "color": "#f0cd74",
+      "backdrop": "/backdrops/generated/the-return-of-melchizedek-backdrop.webp"
+    },
+    "the-days-of-noah": {
+      "poster": "/backdrops/generated/the-days-of-noah-poster.webp",
+      "color": "#a9cdea",
+      "backdrop": "/backdrops/generated/the-days-of-noah-backdrop.webp"
+    },
+    "comic-book-issues": {
+      "poster": "/backdrops/generated/comic-book-issues-poster.webp",
+      "color": "#ffb3a7",
+      "backdrop": "/backdrops/generated/comic-book-issues-backdrop.webp"
+    },
+    "meditation-series": {
+      "poster": "/backdrops/generated/meditation-series-poster.webp",
+      "color": "#c7d2ff",
+      "backdrop": "/backdrops/generated/meditation-series-backdrop.webp"
+    },
+    "unmasking-the-devil-series": {
+      "poster": "/backdrops/generated/unmasking-the-devil-series-poster.webp",
+      "color": "#ffb3a7",
+      "backdrop": "/backdrops/generated/unmasking-the-devil-series-backdrop.webp"
+    },
+    "word-of-god-series": {
+      "poster": "/backdrops/generated/word-of-god-series-poster.webp",
+      "color": "#f3c77a",
+      "backdrop": "/backdrops/generated/word-of-god-series-backdrop.webp"
+    },
+    "heis-series": {
+      "poster": "/backdrops/generated/heis-series-poster.webp",
+      "color": "#d6b4ff",
+      "backdrop": "/backdrops/generated/heis-series-backdrop.webp"
+    },
+    "others": {
+      "poster": "/backdrops/generated/others-poster.webp",
+      "color": "#8ee3e0",
+      "backdrop": "/backdrops/generated/others-backdrop.webp"
+    },
+    "abrahamic-series": {
+      "poster": "/backdrops/generated/abrahamic-series-poster.webp",
+      "color": "#ffd2a1",
+      "backdrop": "/backdrops/generated/abrahamic-series-backdrop.webp"
+    },
+    "books-by-tinotenda-gwiriri": {
+      "poster": "/backdrops/generated/books-by-tinotenda-gwiriri-poster.webp",
+      "color": "#f0cd74",
+      "backdrop": "/backdrops/generated/books-by-tinotenda-gwiriri-backdrop.webp"
+    },
+    "specials": {
+      "poster": "/backdrops/generated/specials-poster.webp",
+      "color": "#d6b4ff",
+      "backdrop": "/backdrops/generated/specials-backdrop.webp"
+    }
+  },
+  "productions": {
+    "return-of-melchizedek": {
+      "backdrop": "/backdrops/generated/productions-return-of-melchizedek-backdrop.webp",
+      "color": "#f0cd74"
+    },
+    "days-of-noah": {
+      "backdrop": "/backdrops/generated/productions-days-of-noah-backdrop.webp",
+      "color": "#a9cdea"
+    },
+    "church-witchcraft": {
+      "backdrop": "/backdrops/generated/productions-church-witchcraft-backdrop.webp",
+      "color": "#ffb3a7"
+    },
+    "unmasking-the-devil": {
+      "backdrop": "/backdrops/generated/productions-unmasking-the-devil-backdrop.webp",
+      "color": "#ffb3a7"
+    },
+    "little-seekers": {
+      "backdrop": "/backdrops/generated/productions-little-seekers-backdrop.webp",
+      "color": "#ffd2a1"
+    },
+    "the-word": {
+      "backdrop": "/backdrops/generated/productions-the-word-backdrop.webp",
+      "color": "#f3c77a"
+    }
+  },
+  "pages": {
+    "home": {
+      "backdrop": "/backdrops/generated/pages-home-backdrop.webp",
+      "color": "#f0cd74"
+    },
+    "library": {
+      "backdrop": "/backdrops/generated/pages-library-backdrop.webp",
+      "color": "#8ee3e0"
+    },
+    "study": {
+      "backdrop": "/backdrops/generated/pages-study-backdrop.webp",
+      "color": "#f3c77a"
+    },
+    "games": {
+      "backdrop": "/backdrops/generated/pages-games-backdrop.webp",
+      "color": "#d6b4ff"
+    },
+    "secrets-plus": {
+      "backdrop": "/backdrops/generated/pages-secrets-plus-backdrop.webp",
+      "color": "#d6b4ff"
+    },
+    "login": {
+      "backdrop": "/backdrops/generated/pages-login-backdrop.webp",
+      "color": "#c7d2ff"
+    }
+  }
+}

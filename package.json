@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "art": "node scripts/generate-art.mjs"
+    "art": "node scripts/generate-art.mjs",
+    "backdrops": "node scripts/build-backdrops.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
