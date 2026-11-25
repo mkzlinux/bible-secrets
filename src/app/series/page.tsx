@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBackdrop } from "@/components/media/PageBackdrop";
 import { Poster } from "@/components/media/Poster";
 import { getCatalog } from "@/lib/content/catalog";
 import { CATEGORY_LABEL, partsLabel, posterSrc } from "@/lib/content/labels";
@@ -24,12 +25,12 @@ export default async function SeriesIndexPage() {
   );
 
   return (
-    <div className="px-4 pt-24 md:px-12 md:pt-28">
-      <h1 className="font-display text-3xl font-bold md:text-5xl">The Library</h1>
-      <p className="mt-2 max-w-2xl text-muted">
+    <div>
+      <PageBackdrop page="library" eyebrow="Bible Secrets" title="The Library">
         Every Bible Secrets teaching, compiled from our WhatsApp study sessions. New sessions appear here as soon as they
         are added.
-      </p>
+      </PageBackdrop>
+      <div className="px-4 md:px-12">
       {groups.map((g) => (
         <section key={g.category} className="mt-10" aria-labelledby={`cat-${g.category}`}>
           <h2 id={`cat-${g.category}`} className="mb-4 text-lg font-bold uppercase tracking-wide">
@@ -50,6 +51,7 @@ export default async function SeriesIndexPage() {
           </ul>
         </section>
       ))}
+      </div>
     </div>
   );
 }

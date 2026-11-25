@@ -4,7 +4,7 @@ import { Hero } from "@/components/media/Hero";
 import { EpisodeList } from "@/components/series/EpisodeList";
 import { FREE_ITEMS_PER_SERIES } from "@/lib/content/access";
 import { getSeries } from "@/lib/content/catalog";
-import { posterSrc, seriesMeta } from "@/lib/content/labels";
+import { backdropSrc, posterSrc, seriesMeta } from "@/lib/content/labels";
 import { driveConfigured } from "@/lib/drive/client";
 import { getCurrentUser } from "@/lib/supabase/server";
 
@@ -23,6 +23,7 @@ export default async function SeriesPage({ params }: Props) {
   if (!series) notFound();
 
   const signedIn = Boolean(user);
+  const driveOn = driveConfigured();
   const lockedCount = Math.max(0, series.items.length - FREE_ITEMS_PER_SERIES);
 
   return (
@@ -35,7 +36,8 @@ export default async function SeriesPage({ params }: Props) {
         meta={seriesMeta(series)}
         description={series.description}
         primary={{ href: `/read/${series.items[0].id}`, label: "Read part 1" }}
-        imageSrc={posterSrc(series, driveConfigured())}
+        backdrop={backdropSrc(series, driveOn)}
+        portrait={posterSrc(series, driveOn)}
       >
         {!signedIn && lockedCount > 0 && (
           <p className="mt-4 text-sm text-muted">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { artFor } from "@/components/media/art";
 import { Hero } from "@/components/media/Hero";
 import { PRODUCTIONS } from "@/content/secrets-plus";
+import { pageArt, productionArt } from "@/lib/content/art";
 
 export const metadata: Metadata = {
   title: "Secrets+",
@@ -22,15 +23,30 @@ export default function SecretsPlusPage() {
         meta={["Secrets+", "AI-animated films", "Series", "Kids cartoons"]}
         description="The teachings you love, brought to the screen. Animated series, feature films, motion comics and cartoons for children — produced by Bible Secrets."
         primary={{ href: `#${lead.slug}`, label: "See the line-up" }}
+        backdrop={pageArt("secrets-plus") ?? productionArt(lead.slug).backdrop}
         compact
       />
       <section aria-label="Productions" className="grid gap-5 px-4 pb-10 md:grid-cols-2 md:px-12 xl:grid-cols-3">
         {PRODUCTIONS.map((p) => {
           const art = artFor(`plus-${p.slug}`);
           const playable = Boolean(p.youtubeId && YOUTUBE_ID.test(p.youtubeId));
+          const still = productionArt(p.slug).backdrop;
           return (
-            <article id={p.slug} key={p.slug} className="scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-card">
-              <div className="relative aspect-video" style={{ background: art.background }}>
+            <article
+              id={p.slug}
+              key={p.slug}
+              className="group scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-card transition hover:border-gold/50"
+            >
+              <div className="relative aspect-video overflow-hidden" style={{ background: art.background }}>
+                {still && !playable && (
+                  // eslint-disable-next-line @next/next/no-img-element -- static generated art
+                  <img
+                    src={still}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                )}
                 {playable ? (
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${p.youtubeId}`}

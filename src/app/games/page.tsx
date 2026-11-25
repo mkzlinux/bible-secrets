@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { GamesHub } from "@/components/games/GamesHub";
+import { PageBackdrop } from "@/components/media/PageBackdrop";
 
 export const metadata: Metadata = { title: "Games", description: "Bible quizzes and word games from Bible Secrets." };
 
 export default function GamesPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-24 md:px-12 md:pt-28">
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Play &amp; learn</p>
-      <h1 className="mt-2 mb-8 font-display text-3xl font-bold md:text-5xl">Bible Games</h1>
-      <GamesHub />
+    <div>
+      <PageBackdrop page="games" eyebrow="Play & learn" title="Bible Games">
+        Test what you&apos;ve learned and hide the Word in your heart.
+      </PageBackdrop>
+      <div className="mx-auto max-w-5xl px-4 pt-4 md:px-12">
+        <GamesHub />
+      </div>
     </div>
   );
 }

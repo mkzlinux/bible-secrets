@@ -30,6 +30,31 @@
   --color-danger: var(--danger);
   --font-sans: var(--font-inter);
   --font-display: var(--font-cinzel);
+
+  --animate-kenburns: kenburns 24s ease-out both;
+  --animate-rise: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-progress: progress linear both;
+
+  @keyframes kenburns {
+    from { transform: scale(1.12) translate3d(1.5%, 1%, 0); }
+    to { transform: scale(1) translate3d(0, 0, 0); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes progress {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+}
+
+/* Film grain over artwork, for a cinematic finish. */
+.grain {
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 html {

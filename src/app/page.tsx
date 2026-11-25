@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { Hero } from "@/components/media/Hero";
+import type { HeroSlideData } from "@/components/media/Hero";
+import { HeroCarousel } from "@/components/media/HeroCarousel";
 import { Poster } from "@/components/media/Poster";
 import { Row } from "@/components/media/Row";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { PRODUCTIONS } from "@/content/secrets-plus";
 import { FREE_ITEMS_PER_SERIES } from "@/lib/content/access";
+import { productionArt, seriesArt } from "@/lib/content/art";
 import { getCatalog } from "@/lib/content/catalog";
-import { CATEGORY_LABEL, partsLabel, posterSrc, seriesMeta } from "@/lib/content/labels";
+import { backdropSrc, CATEGORY_LABEL, partsLabel, posterSrc, seriesMeta } from "@/lib/content/labels";
 import { driveConfigured } from "@/lib/drive/client";
 
 export const revalidate = 600;
+
+const MAX_HERO_SLIDES = 5;
 
 const STUDY_TOOLS: ReadonlyArray<{ tool: string; title: string; blurb: string; icon: IconName }> = [
   { tool: "passage", title: "Cross References", blurb: "Read any verse with its web of connected scriptures.", icon: "book" },
@@ -22,26 +26,25 @@ const STUDY_TOOLS: ReadonlyArray<{ tool: string; title: string; blurb: string; i
 export default async function HomePage() {
   const { series } = await getCatalog();
   const driveOn = driveConfigured();
-  const featured = series.find((s) => s.category === "teaching") ?? series[0];
   const teachings = series.filter((s) => s.category === "teaching");
   const library = series.filter((s) => s.category !== "teaching");
+  const slides: HeroSlideData[] = teachings.slice(0, MAX_HERO_SLIDES).map((s, i) => ({
+    seed: s.slug,
+    eyebrow: i === 0 ? "New on Bible Secrets" : "Featured series",
+    title: s.title,
+    meta: seriesMeta(s),
+    description: s.description,
+    primary: { href: `/read/${s.items[0].id}`, label: "Start reading" },
+    secondary: { href: `/series/${s.slug}`, label: "Episodes" },
+    backdrop: backdropSrc(s, driveOn),
+    portrait: posterSrc(s, driveOn),
+  }));
 
   return (
     <>
-      {featured && (
-        <Hero
-          seed={featured.slug}
-          eyebrow="Featured series"
-          title={featured.title}
-          meta={seriesMeta(featured)}
-          description={featured.description}
-          primary={{ href: `/read/${featured.items[0].id}`, label: "Start reading" }}
-          secondary={{ href: `/series/${featured.slug}`, label: "Episodes" }}
-          imageSrc={posterSrc(featured, driveOn)}
-        />
-      )}
+      <HeroCarousel slides={slides} />
 
-      <div className="relative z-10 -mt-4 md:-mt-10">
+      <div className="relative z-10 -mt-2 md:-mt-6">
         <Row title="New & Recent" seeAllHref="/series">
           {series.map((s, i) => (
             <Poster
@@ -69,6 +72,7 @@ export default async function HomePage() {
               title={s.items[0].title}
               seed={`${s.slug}-start`}
               eyebrow={`${s.title} · Part 1`}
+              imageSrc={seriesArt(s.slug).backdrop}
               badge="Free"
             />
           ))}
@@ -96,6 +100,7 @@ export default async function HomePage() {
               title={p.title}
               seed={`plus-${p.slug}`}
               eyebrow={p.format}
+              imageSrc={productionArt(p.slug).backdrop}
               badge={p.youtubeId ? "Watch" : "Soon"}
             />
           ))}

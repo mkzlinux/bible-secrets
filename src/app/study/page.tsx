@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { PageBackdrop } from "@/components/media/PageBackdrop";
 import { StudyApp } from "@/components/study/StudyApp";
 
 export const metadata: Metadata = {
@@ -10,12 +11,12 @@ export const metadata: Metadata = {
 
 export default function StudyPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-24 md:px-12 md:pt-28">
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">The study engine</p>
-      <h1 className="mt-2 font-display text-3xl font-bold md:text-5xl">Search the Scriptures</h1>
-      <p className="mb-8 mt-2 max-w-2xl text-muted">
-        “It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.” — Proverbs 25:2
-      </p>
+    <div>
+      <PageBackdrop page="study" eyebrow="The study engine" title="Search the Scriptures">
+        <em>“It is the glory of God to conceal a thing: but the honour of kings is to search out a matter.”</em> —
+        Proverbs 25:2
+      </PageBackdrop>
+      <div className="mx-auto max-w-6xl px-4 pt-4 md:px-12">
       <Suspense>
         <StudyApp />
       </Suspense>
@@ -23,6 +24,7 @@ export default function StudyPage() {
         Text: King James Version (public domain). Strong&apos;s data: Open Scriptures (CC BY-SA). Dictionary: Easton&apos;s
         Bible Dictionary (1897). Cross references: OpenBible.info (CC BY).
       </p>
+      </div>
     </div>
   );
 }
