@@ -11,8 +11,14 @@ export const runtime = "nodejs";
  * Access is enforced here (not just in the UI): only catalog files, and only
  * the free preview items unless the visitor is signed in.
  */
-export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string }> }): Promise<Response> {
+/** ASCII-safe filename for Content-Disposition. */
+function downloadName(title: string): string {
+  return `${title.replace(/[^\w\s.-]/g, "").trim().replace(/\s+/g, "-").slice(0, 80) || "teaching"}.pdf`;
+}
+
+export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string }> }): Promise<Response> {
   const { id } = await ctx.params;
+  const download = req.nextUrl.searchParams.get("download") === "1";
   const found = await findItem(id);
   if (!found || found.item.kind !== "pdf") return NextResponse.json({ error: "Not found" }, { status: 404 });
 
@@ -29,7 +35,7 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string
     return new Response(file.body, {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": "inline",
+        "Content-Disposition": download ? `attachment; filename="${downloadName(found.item.title)}"` : "inline",
         "Cache-Control": user ? "private, max-age=3600" : "public, max-age=3600, s-maxage=86400",
         "X-Content-Type-Options": "nosniff",
       },

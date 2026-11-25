@@ -14,7 +14,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         <circle cx="16" cy="4" r="1.6" fill="currentColor" />
       </svg>
       {!compact && (
-        <span className="font-display text-[15px] font-bold leading-none tracking-[0.18em] text-ink md:text-base">
+        <span className="font-display text-[1.45rem] leading-none tracking-[0.14em] text-ink lg:text-[1.6rem]">
           BIBLE <span className="text-gold">SECRETS</span>
         </span>
       )}

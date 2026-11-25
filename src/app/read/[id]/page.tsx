@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { PdfReader } from "@/components/reader/PdfReader";
+import { ReadingProgress } from "@/components/reader/ReadingProgress";
 import { Icon } from "@/components/ui/Icon";
 import { canRead, FREE_ITEMS_PER_SERIES } from "@/lib/content/access";
 import { findItem } from "@/lib/content/catalog";
@@ -25,23 +26,54 @@ export default async function ReadPage({ params }: Props) {
   const [found, user] = await Promise.all([findItem(id), getCurrentUser()]);
   if (!found) notFound();
   const { series, item } = found;
+  const signedIn = Boolean(user);
+  const unlocked = canRead(item, signedIn);
+  const canDownload = unlocked && item.kind === "pdf" && driveConfigured();
 
   return (
-    <article className="mx-auto max-w-3xl px-4 pt-20 md:pt-24">
-      <Link href={`/series/${series.slug}`} className="inline-flex items-center gap-1 text-sm text-muted hover:text-gold">
-        <Icon name="chevron-left" className="size-4" /> {series.title}
-      </Link>
-      <header className="mb-6 mt-3">
-        <p className="text-xs uppercase tracking-[0.25em] text-gold">
-          Part {item.index + 1} of {series.items.length}
-          {item.seasonTitle ? ` · ${item.seasonTitle}` : ""}
-        </p>
-        <h1 className="mt-2 font-display text-2xl font-bold leading-tight md:text-4xl">{item.title}</h1>
-      </header>
+    <>
+      <div className="sticky top-0 z-40 border-b border-white/10 bg-bg/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+        <div className="mx-auto flex h-14 max-w-4xl items-center gap-3 px-3">
+          <Link
+            href={`/series/${series.slug}`}
+            aria-label={`Back to ${series.title}`}
+            className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/10"
+          >
+            <Icon name="chevron-left" className="size-5" />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+              {series.title} · Part {item.index + 1}/{series.items.length}
+            </p>
+            <p className="truncate text-sm font-semibold">{item.title}</p>
+          </div>
+          {canDownload && (
+            <a
+              href={`/api/content/${item.id}?download=1`}
+              aria-label="Download PDF"
+              className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/10"
+            >
+              <Icon name="download" className="size-5" />
+            </a>
+          )}
+        </div>
+        {unlocked && <ReadingProgress itemId={item.id} seriesSlug={series.slug} targetId="reader-body" />}
+      </div>
 
-      <ReaderBody series={series} item={item} signedIn={Boolean(user)} />
-      <SeriesNav series={series} item={item} />
-    </article>
+      <article className="mx-auto max-w-3xl px-4 pb-12 pt-6">
+        <header className="mb-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-tint">
+            Part {item.index + 1} of {series.items.length}
+            {item.seasonTitle ? ` · ${item.seasonTitle}` : ""}
+          </p>
+          <h1 className="mt-2 text-balance font-display text-4xl leading-[0.95] tracking-wide md:text-6xl">{item.title}</h1>
+        </header>
+        <div id="reader-body">
+          <ReaderBody series={series} item={item} signedIn={signedIn} />
+        </div>
+        <SeriesNav series={series} item={item} />
+      </article>
+    </>
   );
 }
 

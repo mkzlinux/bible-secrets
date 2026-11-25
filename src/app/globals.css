@@ -1,88 +1,147 @@
 @import "tailwindcss";
 
-/* Bible Secrets design tokens — a dark, cinematic theme */
+/*
+ * Bible Secrets design tokens. The brand colours are the source of truth; everything
+ * else is a tint, shade or alpha of them. --tint follows the volume in focus (set at
+ * runtime by the backdrop controller) and falls back to the brand gold.
+ */
 :root {
   --bg: #07070b;
-  --bg-elev: #111118;
-  --bg-card: #17171f;
-  --line: #26262f;
-  --text: #f4f1ea;
-  --muted: #a19d93;
-  --gold: #d9b45a;
-  --gold-strong: #f0cd74;
-  --purple: #7c3aed;
-  --purple-soft: #a78bfa;
+  --surface: #111118;
+  --surface-2: #17171f;
+  --border: #26262f;
+  --ink: #f4f1ea;
+  --ink-muted: #a19d93;
+  --brand: #d9b45a;
+  --brand-strong: #f0cd74;
+  --accent: #7c3aed;
+  --accent-soft: #a78bfa;
   --danger: #f87171;
+  --success: #4ade80;
+  --tint: var(--brand);
+  --nav-h: 64px;
   --tabbar-h: 64px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-elev: var(--bg-elev);
-  --color-card: var(--bg-card);
-  --color-line: var(--line);
-  --color-ink: var(--text);
-  --color-muted: var(--muted);
-  --color-gold: var(--gold);
-  --color-gold-strong: var(--gold-strong);
-  --color-royal: var(--purple);
-  --color-royal-soft: var(--purple-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-cinzel);
+  --color-success: var(--success);
+  --color-tint: var(--tint);
+  /* Legacy aliases kept so older components keep working */
+  --color-elev: var(--surface);
+  --color-card: var(--surface-2);
+  --color-line: var(--border);
+  --color-muted: var(--ink-muted);
+  --color-gold: var(--brand);
+  --color-gold-strong: var(--brand-strong);
+  --color-royal: var(--accent);
+  --color-royal-soft: var(--accent-soft);
 
-  --animate-kenburns: kenburns 24s ease-out both;
-  --animate-rise: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-bebas);
+  --font-serif: var(--font-cormorant);
+
+  --animate-kenburns: kenburns 9s linear both;
+  --animate-rise: rise 600ms var(--ease-out) both;
   --animate-progress: progress linear both;
+  --animate-fade: fade 400ms var(--ease-out) both;
+  --animate-sheet: sheet 380ms var(--ease-out) both;
 
   @keyframes kenburns {
-    from { transform: scale(1.12) translate3d(1.5%, 1%, 0); }
-    to { transform: scale(1) translate3d(0, 0, 0); }
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
   }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
+    from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: none; }
   }
   @keyframes progress {
     from { width: 0; }
     to { width: 100%; }
   }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes sheet {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
-/* Film grain over artwork, for a cinematic finish. */
-.grain {
-  pointer-events: none;
-  opacity: 0.12;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+/* Global copies of the keyframes for inline-style animations (theme keyframes are tree-shaken). */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes progress { from { width: 0; } to { width: 100%; } }
 
 html {
   color-scheme: dark;
+  background: var(--bg);
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background: var(--bg);
-  color: var(--text);
+  color: var(--ink);
   font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
-/* Horizontal poster rows: swipe on phones, scroll-snap everywhere */
+:focus-visible {
+  outline: 2px solid var(--brand-strong);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Staggered hero reveal: children animate in sequence. */
+.stagger > * { animation: rise 600ms var(--ease-out) both; }
+.stagger > *:nth-child(2) { animation-delay: 80ms; }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
+.stagger > *:nth-child(5) { animation-delay: 320ms; }
+.stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+/* Film grain at ~4% for a cinematic finish. */
+.grain {
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+}
+
+/* Outlined giant numerals for the Top 10 row. */
+.numeral-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(244 241 234 / 0.35);
+  paint-order: stroke;
+}
+
+/* Horizontal shelves: swipe on phones, scroll-snap everywhere, next card peeks. */
 .row-scroll {
   display: flex;
   gap: 0.75rem;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 1rem;
-  padding-inline: 1rem;
+  padding: 0.75rem 1rem 1.25rem;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
 .row-scroll::-webkit-scrollbar { display: none; }
 .row-scroll > * { scroll-snap-align: start; flex-shrink: 0; }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .row-scroll { padding-inline: 3rem; scroll-padding-inline: 3rem; gap: 1rem; }
 }
 
@@ -90,20 +149,30 @@ body {
 .prose-reader { font-size: 1.0625rem; line-height: 1.8; color: #e9e5dc; }
 .prose-reader p { margin: 0 0 1.1em; }
 .prose-reader h1, .prose-reader h2, .prose-reader h3 {
-  font-family: var(--font-cinzel), serif; color: var(--gold-strong); margin: 1.6em 0 0.6em; line-height: 1.3;
+  font-family: var(--font-bebas), sans-serif; letter-spacing: 0.02em; color: var(--brand-strong); margin: 1.6em 0 0.5em; line-height: 1.1;
 }
-.prose-reader h1 { font-size: 1.6rem; } .prose-reader h2 { font-size: 1.35rem; } .prose-reader h3 { font-size: 1.15rem; }
+.prose-reader h1 { font-size: 2rem; } .prose-reader h2 { font-size: 1.7rem; } .prose-reader h3 { font-size: 1.4rem; }
 .prose-reader ul, .prose-reader ol { padding-left: 1.4em; margin: 0 0 1.1em; }
 .prose-reader ul { list-style: disc; } .prose-reader ol { list-style: decimal; }
-.prose-reader blockquote { border-left: 3px solid var(--gold); padding-left: 1em; color: var(--muted); font-style: italic; }
-.prose-reader a { color: var(--gold-strong); text-decoration: underline; }
+.prose-reader blockquote {
+  border-left: 3px solid var(--brand); padding-left: 1em; color: var(--ink-muted);
+  font-family: var(--font-cormorant), serif; font-style: italic; font-size: 1.2em;
+}
+.prose-reader a { color: var(--brand-strong); text-decoration: underline; }
 .prose-reader img { max-width: 100%; height: auto; border-radius: 0.5rem; }
 .prose-reader table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
-.prose-reader td, .prose-reader th { border: 1px solid var(--line); padding: 0.4em 0.6em; }
+.prose-reader td, .prose-reader th { border: 1px solid var(--border); padding: 0.4em 0.6em; }
 
-.pb-tabbar { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 1rem); }
-@media (min-width: 768px) { .pb-tabbar { padding-bottom: 3rem; } }
+/* Room for the phone tab bar; hidden from lg up where the top nav takes over. */
+.pb-tabbar { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 1.5rem); }
+@media (min-width: 1024px) { .pb-tabbar { padding-bottom: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-kenburns { animation: none !important; transform: none !important; }
 }

@@ -1,6 +1,7 @@
 export type IconName =
   | "home" | "series" | "study" | "play" | "games" | "search" | "lock" | "user" | "book"
-  | "chevron-left" | "chevron-right" | "plus" | "close" | "sparkle";
+  | "chevron-left" | "chevron-right" | "plus" | "close" | "sparkle"
+  | "check" | "info" | "pause" | "share" | "download" | "list";
 
 const PATHS: Record<IconName, string> = {
   home: "M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z",
@@ -17,6 +18,12 @@ const PATHS: Record<IconName, string> = {
   plus: "M12 5v14M5 12h14",
   close: "M6 6l12 12M18 6 6 18",
   sparkle: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5",
+  pause: "M8 5v14M16 5v14",
+  share: "M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6",
+  download: "M12 3v12M7 10l5 5 5-5M5 21h14",
+  list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
 };
 
 interface IconProps {

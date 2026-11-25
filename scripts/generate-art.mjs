@@ -6,6 +6,8 @@
  *
  * Auth: set GEMINI_API_KEY, or run where a proxy injects the x-goog-api-key header.
  * Usage: node scripts/generate-art.mjs [--force] [--only=slug1,slug2] [--model=name]
+ *        node scripts/generate-art.mjs --provider=pollinations [--model=black-forest-labs/flux.2-pro]
+ *          (Pollinations: set POLLINATIONS_KEY, or run where a proxy injects Authorization: Bearer)
  * Images contain no text: titles are typeset by the site over the art.
  */
 import { mkdir, readdir, writeFile } from "node:fs/promises";
@@ -57,6 +59,7 @@ async function api(pathAndQuery, body) {
 
 /** Pick the best available image model (newest Gemini image model, else Imagen). */
 async function pickModel() {
+  if (args.provider === "pollinations") return "pollinations";
   if (typeof args.model === "string") return args.model;
   if (process.env.GEMINI_IMAGE_MODEL) return process.env.GEMINI_IMAGE_MODEL;
   const { models = [] } = await api("/models?pageSize=1000");
@@ -69,7 +72,39 @@ async function pickModel() {
   throw new Error(`No image model available to this key. Models seen: ${names.map((m) => m.name).join(", ")}`);
 }
 
+/* ---------- Pollinations (gen.pollinations.ai, Bearer sk_ key) ---------- */
+const POLLINATIONS = "https://gen.pollinations.ai";
+const POLLINATIONS_MODELS = [
+  "black-forest-labs/flux.2-pro",
+  "google/gemini-3-pro-image",
+  "black-forest-labs/flux.1.1-pro",
+  "black-forest-labs/flux.1-schnell",
+];
+const POLLINATIONS_SIZE = { "2:3": [832, 1248], "16:9": [1536, 864] };
+let pollinationsModel = null;
+
+async function generatePollinations(prompt, aspectRatio) {
+  const [width, height] = POLLINATIONS_SIZE[aspectRatio];
+  const explicit = typeof args.model === "string" ? [args.model] : POLLINATIONS_MODELS;
+  const candidates = pollinationsModel ? [pollinationsModel] : explicit;
+  let lastErr;
+  for (const model of candidates) {
+    const query = `model=${encodeURIComponent(model)}&width=${width}&height=${height}&nologo=true&enhance=false&seed=${Math.floor(Math.random() * 1e6)}`;
+    const headers = process.env.POLLINATIONS_KEY ? { Authorization: `Bearer ${process.env.POLLINATIONS_KEY}` } : {};
+    const res = await fetch(`${POLLINATIONS}/image/${encodeURIComponent(prompt)}?${query}`, { headers });
+    if (res.ok && (res.headers.get("content-type") ?? "").startsWith("image/")) {
+      pollinationsModel = model;
+      return Buffer.from(await res.arrayBuffer());
+    }
+    lastErr = new Error(`Pollinations ${model} ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    lastErr.status = res.status;
+    if (res.status === 429 || res.status >= 500) throw lastErr; // retryable: withRetry handles it
+  }
+  throw lastErr;
+}
+
 async function generate(model, prompt, aspectRatio) {
+  if (model === "pollinations") return generatePollinations(prompt, aspectRatio);
   if (model.startsWith("imagen")) {
     const out = await api(`/models/${model}:predict`, {
       instances: [{ prompt }],
