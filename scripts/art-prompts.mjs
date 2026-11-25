@@ -5,9 +5,10 @@
  */
 
 const STYLE =
-  "Epic cinematic biblical key art, dramatic chiaroscuro lighting, rich palette of burnished gold, deep indigo and ember, " +
-  "painterly photorealism like a prestige film poster, volumetric light rays, atmospheric haze, fine detail. " +
-  "Reverent and awe-inspiring. Absolutely no text, letters, captions, logos, signatures or watermarks.";
+  "Photorealistic cinematic film still from an epic biblical motion picture, shot on ARRI Alexa with anamorphic lenses, " +
+  "dramatic chiaroscuro lighting, volumetric god rays, atmospheric haze, rich colour grade of burnished gold, deep teal and ember, " +
+  "shallow depth of field, ultra-detailed 8K, reverent and awe-inspiring. " +
+  "Absolutely no text, letters, captions, titles, logos, signatures or watermarks.";
 
 const POSTER =
   "Vertical movie-poster composition: the main subject fills the upper two-thirds; the bottom third fades into deep shadow, left clear for a title.";
