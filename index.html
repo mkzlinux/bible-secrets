@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Streamly — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --mint: #d8efe4;
+    --dot: #8fd3b5;
+    --panel: #161616;
+    --text: #f2f2f2;
+    --muted: #a4a4a4;
+    --accent: #3fd16b;
+    --glass: rgba(255, 255, 255, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", system-ui, sans-serif;
+    background: var(--mint);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* decorative dot grids */
+  .dots {
+    position: absolute;
+    width: 90px; height: 90px;
+    background-image: radial-gradient(var(--dot) 2.2px, transparent 2.6px);
+    background-size: 15px 15px;
+    pointer-events: none;
+  }
+  .dots.tr { top: 40px; right: max(24px, calc(50% - 560px)); }
+  .dots.bl { bottom: 30px; left: max(0px, calc(50% - 640px)); }
+
+  .app {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    background: var(--panel);
+    border-radius: 14px;
+    overflow: hidden;
+    color: var(--text);
+    box-shadow: 0 30px 70px rgba(20, 60, 45, 0.25);
+    z-index: 1;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 30% 55% at 58% 35%, rgba(170, 230, 210, 0.35), transparent 70%),
+      radial-gradient(ellipse 60% 80% at 85% 20%, #2d5a48 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 20% 30%, #1c3a33 0%, transparent 70%),
+      linear-gradient(180deg, #1b302c 0%, #13221f 55%, #161616 100%);
+  }
+  .hero .rays {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(100deg,
+      rgba(200, 255, 235, 0.05) 0 18px, transparent 18px 60px);
+    mask-image: radial-gradient(ellipse 45% 70% at 55% 0%, #000 0%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 45% 70% at 55% 0%, #000 0%, transparent 80%);
+  }
+  .hero svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(14, 22, 20, 0.85) 0%, rgba(14, 22, 20, 0.35) 35%, transparent 60%),
+      linear-gradient(0deg, var(--panel) 0%, transparent 35%);
+  }
+
+  nav {
+    position: absolute; top: 0; left: 0; right: 0;
+    display: flex; align-items: center;
+    padding: 26px 56px;
+    z-index: 3;
+  }
+  nav ul { display: flex; gap: 56px; list-style: none; }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: color .2s;
+  }
+  nav a:hover, nav a.active { color: #fff; }
+  nav a.active { font-weight: 600; }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 24px; }
+  .search {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--glass);
+    backdrop-filter: blur(8px);
+    border-radius: 6px;
+    padding: 8px 14px;
+    width: 160px;
+  }
+  .search input {
+    background: none; border: 0; outline: none; color: #fff;
+    font: inherit; font-size: 12px; width: 100%;
+  }
+  .search input::placeholder { color: #c9c9c9; }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 38%, #e2b48f 0 28%, transparent 29%),
+                radial-gradient(circle at 50% 100%, #3d6fb0 0 45%, transparent 46%),
+                #f0c35a;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+
+  .hero-content {
+    position: absolute; left: 56px; top: 120px; z-index: 3; max-width: 420px;
+  }
+  .tags { display: flex; gap: 10px; margin-bottom: 22px; }
+  .tags span {
+    font-size: 10.5px; padding: 5px 13px; border-radius: 999px;
+    background: var(--glass); backdrop-filter: blur(6px);
+  }
+  .logo-title { font-family: "Cinzel", serif; line-height: .9; }
+  .logo-title .studio {
+    display: block; font-family: "Poppins"; font-style: italic; font-weight: 500;
+    font-size: 15px; letter-spacing: 1px; color: #8fd9c6; margin-left: 70px; margin-bottom: 2px;
+  }
+  .logo-title .main {
+    display: block; font-size: 66px; font-weight: 900; letter-spacing: 1px;
+    background: linear-gradient(180deg, #a6f0dc 0%, #3fb79c 55%, #1f7f6c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.5));
+  }
+  .logo-title .sub {
+    display: block; font-size: 25px; font-weight: 700; letter-spacing: 1px;
+    color: #5fcbb0; margin-top: 4px;
+  }
+  .meta { display: flex; gap: 14px; font-size: 13px; margin: 26px 0 22px; }
+  .meta .match { color: var(--accent); font-weight: 500; }
+  .actions { display: flex; align-items: center; gap: 18px; }
+  .btn-play {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+    color: #fff; border: 0; border-radius: 6px;
+    padding: 12px 26px 12px 18px; font: 600 14px "Poppins";
+    cursor: pointer; transition: background .2s, transform .2s;
+  }
+  .btn-play:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+  .btn-play svg { width: 16px; height: 16px; fill: #fff; }
+  .btn-like {
+    background: none; border: 0; cursor: pointer; padding: 4px; line-height: 0;
+  }
+  .btn-like svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 1.8; transition: fill .2s, stroke .2s; }
+  .btn-like.liked svg { fill: #ff4d6d; stroke: #ff4d6d; }
+
+  /* ---------- ROW ---------- */
+  .row { padding: 6px 0 42px 56px; position: relative; z-index: 3; margin-top: -40px; }
+  .row h2 { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+  .rail {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 6px; scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .card {
+    flex: 0 0 auto; height: 172px; width: 124px;
+    border-radius: 6px; overflow: hidden; position: relative;
+    scroll-snap-align: start; cursor: pointer;
+    transition: transform .25s;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card.wide { width: 312px; }
+  .card .art { position: absolute; inset: 0; }
+  .card .ptitle {
+    position: absolute; left: 0; right: 0; text-align: center;
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .wide-info {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 16px;
+    background: linear-gradient(0deg, rgba(0,0,0,.85), transparent);
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+  .wide-info h3 { font-size: 15px; font-weight: 600; }
+  .wide-info p { font-size: 10px; color: #ccc; margin-top: 4px; }
+  .round-play {
+    width: 36px; height: 36px; border-radius: 50%; background: #fff;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .round-play svg { width: 14px; height: 14px; fill: #111; margin-left: 3px; }
+
+  @media (max-width: 760px) {
+    nav { padding: 20px 24px; }
+    nav ul { gap: 20px; }
+    .search { display: none; }
+    .hero-content { left: 24px; right: 24px; }
+    .logo-title .main { font-size: 48px; }
+    .row { padding-left: 24px; }
+  }
+</style>
+</head>
+<body>
+  <div class="dots tr"></div>
+  <div class="dots bl"></div>
+
+  <main class="app">
+    <section class="hero">
+      <!-- illustrated forest scene (original artwork, pure SVG) -->
+      <svg class="scene" viewBox="0 0 1180 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="glow" cx="58%" cy="40%" r="40%">
+            <stop offset="0" stop-color="#bff5e0" stop-opacity=".35" />
+            <stop offset="1" stop-color="#bff5e0" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="cloak" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b4502e" />
+            <stop offset="1" stop-color="#5a2416" />
+          </linearGradient>
+          <linearGradient id="hat" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e3c48d" />
+            <stop offset="1" stop-color="#9c7a46" />
+          </linearGradient>
+        </defs>
+        <rect width="1180" height="520" fill="url(#glow)" />
+        <!-- far trees -->
+        <g fill="#1f3d35" opacity=".8">
+          <rect x="300" y="0" width="26" height="520" />
+          <rect x="820" y="0" width="34" height="520" />
+          <rect x="980" y="0" width="22" height="520" />
+          <rect x="1090" y="0" width="40" height="520" />
+        </g>
+        <!-- foliage clusters -->
+        <g fill="#24493d">
+          <ellipse cx="1020" cy="60" rx="180" ry="90" />
+          <ellipse cx="900" cy="20" rx="140" ry="70" />
+          <ellipse cx="1140" cy="200" rx="90" ry="140" />
+          <ellipse cx="380" cy="10" rx="160" ry="60" />
+        </g>
+        <g fill="#2f5f4c" opacity=".9">
+          <ellipse cx="1080" cy="320" rx="120" ry="60" />
+          <ellipse cx="960" cy="380" rx="140" ry="50" />
+          <ellipse cx="760" cy="420" rx="100" ry="30" />
+        </g>
+        <!-- stone ruin -->
+        <rect x="860" y="250" width="120" height="16" rx="3" fill="#3a4f48" />
+        <rect x="870" y="266" width="100" height="60" fill="#2c3e39" />
+
+        <!-- heroine silhouette -->
+        <g transform="translate(560 100)">
+          <!-- cloak -->
+          <path d="M60 90 C 20 150, 0 260, -20 360 L 200 360 C 170 260, 150 150, 110 90 Z" fill="url(#cloak)" />
+          <!-- body -->
+          <path d="M70 100 L 102 100 L 120 300 L 52 300 Z" fill="#4a5b3d" />
+          <rect x="62" y="170" width="48" height="10" fill="#c9a24c" />
+          <!-- legs -->
+          <rect x="62" y="300" width="16" height="70" fill="#3a2a20" />
+          <rect x="94" y="300" width="16" height="70" fill="#3a2a20" />
+          <!-- head + hair -->
+          <path d="M60 50 C 40 90, 45 130, 55 150 L 117 150 C 127 130, 132 90, 112 50 Z" fill="#1d120d" />
+          <ellipse cx="86" cy="66" rx="20" ry="24" fill="#a8704b" />
+          <!-- hat -->
+          <path d="M86 6 L 160 56 Q 86 66 12 56 Z" fill="url(#hat)" />
+          <path d="M86 6 L 160 56 Q 86 66 12 56 Z" fill="none" stroke="#6e5530" stroke-width="1.5" />
+          <!-- sword -->
+          <rect x="128" y="200" width="5" height="120" rx="2" fill="#9db7b0" transform="rotate(-8 130 260)" />
+        </g>
+
+        <!-- mist -->
+        <ellipse cx="600" cy="470" rx="520" ry="60" fill="#9fd6c4" opacity=".07" />
+      </svg>
+      <div class="rays"></div>
+
+      <nav>
+        <ul>
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">TV Shows</a></li>
+          <li><a href="#">My Library</a></li>
+        </ul>
+        <div class="nav-right">
+          <label class="search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="text" placeholder="Search" />
+          </label>
+          <div class="avatar" title="Profile"></div>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <div class="tags"><span>Animation</span><span>Action</span><span>Adventure</span></div>
+        <h1 class="logo-title">
+          <span class="studio">Emberleaf</span>
+          <span class="main">KIRAN</span>
+          <span class="sub">THE JADE SERPENT</span>
+        </h1>
+        <div class="meta">
+          <span>An Emberleaf Original Film</span>
+          <span class="match">98% Match</span>
+          <span>2021</span>
+        </div>
+        <div class="actions">
+          <button class="btn-play"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg>Play now</button>
+          <button class="btn-like" aria-label="Add to favourites" onclick="this.classList.toggle('liked')">
+            <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Movies</h2>
+      <div class="rail" id="rail"></div>
+    </section>
+  </main>
+
+<script>
+  const posters = [
+    { title: "Night of the Hollow", meta: "R | 2h 28min | Action, Crime, Horror", wide: true,
+      bg: "radial-gradient(ellipse at 60% 30%, #8a7a5c, transparent 60%), linear-gradient(180deg,#6b6250,#2a2620)" },
+    { title: "Star Haulers", top: 22, color: "#7fd3ff", font: "18px", glow: "#2a8cff",
+      bg: "radial-gradient(circle at 50% 75%, #ffc94a 0 6%, transparent 18%), linear-gradient(180deg,#0d1b3a,#1d3a6e 60%,#0a1020)" },
+    { title: "Breathless", bottom: 18, color: "#cfe6f2", font: "12px", spacing: "4px",
+      bg: "radial-gradient(ellipse at 50% 40%, #e6c9b4 0 18%, transparent 35%), linear-gradient(180deg,#2c5f7a,#0d2735)" },
+    { title: "Beyond the Line", bottom: 14, color: "#fff", font: "15px",
+      bg: "linear-gradient(180deg,#5d6b72 0%, #3a4448 55%, #8a5a2e 100%)" },
+    { title: "The Quiet", top: 18, color: "#2b2b2b", font: "18px",
+      bg: "linear-gradient(180deg,#e9e4d8 0 45%, #c7b899 45%, #8c7a5a 100%)" },
+    { title: "Paper Moon", top: 20, color: "#fff", font: "15px",
+      bg: "radial-gradient(circle at 50% 40%, #f4f1e9 0 20%, transparent 22%), linear-gradient(180deg,#2d2a4a,#100f1d)" },
+    { title: "Saltwater", bottom: 18, color: "#e8fbff", font: "16px",
+      bg: "linear-gradient(180deg,#9fd8e8,#2a7c96 55%,#0b3546)" },
+  ];
+
+  const playIcon = '<svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg>';
+  document.getElementById("rail").innerHTML = posters.map(p => {
+    if (p.wide) return `
+      <article class="card wide">
+        <div class="art" style="background:${p.bg}"></div>
+        <div class="wide-info">
+          <div><h3>${p.title}</h3><p>${p.meta}</p></div>
+          <span class="round-play">${playIcon}</span>
+        </div>
+      </article>`;
+    const pos = p.top != null ? `top:${p.top}px` : `bottom:${p.bottom}px`;
+    return `
+      <article class="card">
+        <div class="art" style="background:${p.bg}"></div>
+        <div class="ptitle" style="${pos};color:${p.color};font-size:${p.font};letter-spacing:${p.spacing || '1px'};${p.glow ? `text-shadow:0 0 8px ${p.glow}` : ''}">${p.title}</div>
+      </article>`;
+  }).join("");
+</script>
+</body>
+</html>
